@@ -52,6 +52,7 @@ pluginlib_export_plugin_description_file(
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gmock REQUIRED)
+  find_package(ament_cmake_ros REQUIRED)
   find_package(controller_interface REQUIRED)
   find_package(controller_manager REQUIRED)
   find_package(hardware_interface REQUIRED)
@@ -60,7 +61,7 @@ if(BUILD_TESTING)
 
   add_definitions(-DTEST_FILES_DIRECTORY="${CMAKE_CURRENT_SOURCE_DIR}/test")
 
-  ament_add_gmock(test_magnetic_field_sensor_covariance_semantic_component
+  ament_add_ros_isolated_gmock(test_magnetic_field_sensor_covariance_semantic_component
     test/test_magnetic_field_sensor_covariance_semantic_component.cpp
   )
   target_include_directories(test_magnetic_field_sensor_covariance_semantic_component PRIVATE include)
@@ -70,7 +71,7 @@ if(BUILD_TESTING)
     ${sensor_msgs_TARGETS}
   )
 
-  ament_add_gmock(test_load_magnetometer_covariance_broadcaster
+  ament_add_ros_isolated_gmock(test_load_magnetometer_covariance_broadcaster
     test/test_load_magnetometer_covariance_broadcaster.cpp
   )
   target_link_libraries(test_load_magnetometer_covariance_broadcaster
@@ -79,7 +80,7 @@ if(BUILD_TESTING)
     ros2_control_test_assets::ros2_control_test_assets
   )
 
-  ament_add_gmock(test_magnetometer_covariance_broadcaster
+  ament_add_ros_isolated_gmock(test_magnetometer_covariance_broadcaster
     test/test_magnetometer_covariance_broadcaster.cpp
   )
   target_link_libraries(test_magnetometer_covariance_broadcaster
