@@ -3,8 +3,8 @@ magnetometer_covariance_broadcaster:
     type: string,
     default_value: "",
     read_only: true,
-    description: "Defines sensor name used as prefix for its interfaces.
-    Interface names are: ``<sensor_name>/magnetic_field.x, <sensor_name>/magnetic_field.x, <sensor_name>/magnetic_field, <sensor_name>/magnetic_field_covariance.``",
+    description: "Defines sensor name used as prefix for its state interfaces.
+    State interface names are: ``<sensor_name>/magnetic_field.x, <sensor_name>/magnetic_field.y, <sensor_name>/magnetic_field.z, <sensor_name>/magnetic_field_covariance.``",
     validation: {
       not_empty<>: null
     }
